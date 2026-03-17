@@ -29,7 +29,16 @@ int signup() {
     printf("Choose a password: ");
     scanf("%s", &password);
 
-    printf("User: %s\nPassword: %s", user, password);
+    // printf("User: %s\nPassword: %s", user, password);
+
+    /* ACESSING USERS.TXT AND STORING USER AND PASSWORD */
+    FILE *fptr;
+
+    fptr = fopen("users.txt", "w");
+
+    fprintf(fptr, "USER=%s\nPASSWORD=%s", user, password);
+
+    fclose(fptr);
 }
 
 int login() {
